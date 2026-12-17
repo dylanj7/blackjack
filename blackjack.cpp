@@ -2,6 +2,9 @@
 
 #include <iostream>
 #include <climits>
+#include <utility>
+#include <string>
+#include <vector>
 using namespace std;
 
 void betting(double& balance, double& bet){
@@ -12,7 +15,7 @@ void betting(double& balance, double& bet){
     cout << "please place your bet: ";
     do { 
         cin  >> bet;
-        while (bet > balance || bet <= 0){
+        while (cin.fail() || bet > balance || bet <= 0){
             cin.clear();
             cin.ignore(count, delimiter);
             cout << "balance not sufficient or invalid bet"<< endl;
@@ -21,16 +24,28 @@ void betting(double& balance, double& bet){
         }
             cout << "confirm bet? (y/n)" << endl;
             cin >> yayornay;
-            if((yayornay=='n')){
+            if(yayornay=='n' || yayornay== 'N'){
                 cout << "enter new bet: ";
                 cin.clear();
                 cin.ignore(count, delimiter);
             }
-        } while (yayornay=='n');
+        } while (yayornay=='n' || yayornay== 'N');
     balance = balance - bet;
-    cout << bet; 
+    cout << balance; 
     }
     
+    vector<pair<string,int> > createDeck(){
+        vector<pair<string,int>> originalDeck;
+        originalDeck.reserve(52);
+        const vector <string> suits = {"Hearts", "Diamonds", "Clubs", "Spades"};
+
+        for(const auto& suit: suits){
+            for(int value = 1; value < 14; value++){
+                originalDeck.emplace_back(suit, value);
+            }
+        }
+        return originalDeck;
+    }
     
     //make a function for dealing
         //dealer deals card
@@ -63,7 +78,7 @@ void betting(double& balance, double& bet){
 
 
 int main(){
-
+    const vector<pair<string,int>> ogDeck = createDeck();
     double balance = 100.00;
     double bet = 0.0;
     cout << "Hello, welcome to blackjack!" << endl;
