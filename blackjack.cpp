@@ -5,6 +5,8 @@
 #include <utility>
 #include <string>
 #include <vector>
+#include <random>
+#include <algorithm>
 using namespace std;
 
 void betting(double& balance, double& bet){
@@ -31,7 +33,6 @@ void betting(double& balance, double& bet){
             }
         } while (yayornay=='n' || yayornay== 'N');
     balance = balance - bet;
-    cout << balance; 
     }
     
     vector<pair<string,int> > createDeck(){
@@ -47,7 +48,17 @@ void betting(double& balance, double& bet){
         return originalDeck;
     }
     
-    //make a function for dealing
+    void dealing(const vector<pair<string,int>>& ogDeck, double& balance){ //function for dealing
+        vector<pair<string,int>> playDeck = ogDeck;
+        random_device rd;
+        mt19937 g(rd());
+        shuffle(playDeck.begin(), playDeck.end(), g);
+
+        if(playDeck.size() < 20){
+            playDeck = ogDeck;
+            shuffle(playDeck.begin(), playDeck.end(),g);
+        }
+    }
         //dealer deals card
         //function gives a random card from a &vector 
             //return type for card is pair<string, int>
@@ -83,6 +94,7 @@ int main(){
     double bet = 0.0;
     cout << "Hello, welcome to blackjack!" << endl;
     betting(balance, bet);
+    dealing(ogDeck, balance);
 
     
 
