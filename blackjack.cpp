@@ -7,6 +7,7 @@
 #include <vector>
 #include <random>
 #include <algorithm>
+#include <stack>
 using namespace std;
 
 void betting(double& balance, double& bet){
@@ -53,11 +54,36 @@ void betting(double& balance, double& bet){
         random_device rd;
         mt19937 g(rd());
         shuffle(playDeck.begin(), playDeck.end(), g);
+        string yayornay;
+        do{
+            if( playDeck.size() < 20){
+                playDeck = ogDeck;
+                shuffle(playDeck.begin(), playDeck.end(),g);
+            }
+            vector<pair<string,int>> dealersHand;
+            vector <pair<string,int>> playersHand;
+            dealersHand.push_back(playDeck.back());
+            playDeck.pop_back();
+            dealersHand.push_back(playDeck.back());
+            playDeck.pop_back();
+            cout << "dealers hand: " << dealersHand[0].second << " of " << dealersHand[0].first << " and hidden card." << endl;
+            
+            
+            playersHand.push_back(playDeck.back());
+            playDeck.pop_back();
+            playersHand.push_back(playDeck.back());
+            playDeck.pop_back();
+            cout << "your hand: " << playersHand[0].second << " of " << playersHand[0].first << " and " << playersHand[1].second << " of " << playersHand[1].first << endl;
+            
 
-        if(playDeck.size() < 20){
-            playDeck = ogDeck;
-            shuffle(playDeck.begin(), playDeck.end(),g);
-        }
+            
+            
+
+            
+
+
+
+        } while(yayornay == "yes");
     }
         //dealer deals card
         //function gives a random card from a &vector 
